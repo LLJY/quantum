@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bloch Gate Playground</title>
+    <link rel="stylesheet" href="../css/site.css" />
+    <script>
+      window.MathJax = {
+        startup: { typeset: false },
+        tex: { inlineMath: [["\\(", "\\)"]] }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.2/tex-mml-chtml.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/bloch-game.js"></script>
+  </head>
+  <body class="fullscreen-game">
+    <header class="game-header">
+      <div class="title-cluster">
+        <p class="eyebrow">Lecture 1: qubits, gates, measurement, entanglement</p>
+        <h1>Bloch Gate Playground</h1>
+        <p class="lede">
+          Apply X, Z, H, and CNOT to a full state-vector simulator. The Bloch
+          spheres show exact single-qubit reduced states; when qubits are
+          entangled the arrows shrink because the individual qubits are not pure.
+        </p>
+      </div>
+      <a class="back-link" href="../index.html">← All games</a>
+      <section class="top-state-panel" aria-label="Current state vector">
+        <span class="state-label">State vector</span>
+        <div id="state-formula" class="state-formula math-state" aria-live="polite">|00⟩</div>
+      </section>
+    </header>
+
+    <main class="game-shell">
+      <section class="canvas-panel" aria-label="3D Bloch sphere visualization">
+        <div class="canvas-toolbar">
+          <span id="entanglement-status" class="status-pill">Product state</span>
+          <span class="status-pill">Drag to orbit · scroll to zoom</span>
+        </div>
+        <canvas id="bloch-canvas"></canvas>
+        <p id="bloch-note" class="callout">
+          Start at <strong>|00…0⟩</strong>: every arrow points up. H animates a
+          superposition halo, but the quantum state remains stable until measured.
+        </p>
+      </section>
+
+      <aside class="panel stack" aria-label="Controls and state readout">
+        <section>
+          <h2>Controls</h2>
+          <div class="controls-grid">
+            <div class="control-group full">
+              <label for="qubit-count">Qubits</label>
+              <div class="inline-controls">
+                <select id="qubit-count" aria-label="Number of qubits">
+                  <option value="1">1 qubit</option>
+                  <option value="2" selected>2 qubits</option>
+                  <option value="3">3 qubits</option>
+                  <option value="4">4 qubits</option>
+                </select>
+                <button id="reset" class="secondary">Reset |00…0⟩</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="gate-target">Single-qubit gate</label>
+              <select id="gate-target"></select>
+              <div class="inline-controls">
+                <button data-gate="X">X</button>
+                <button data-gate="Z">Z</button>
+                <button data-gate="H">H</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>CNOT</label>
+              <div class="inline-controls">
+                <select id="cnot-control" aria-label="CNOT control qubit"></select>
+                <span>→</span>
+                <select id="cnot-target" aria-label="CNOT target qubit"></select>
+              </div>
+              <button id="apply-cnot">Apply CNOT</button>
+            </div>
+
+            <div class="control-group">
+              <label for="measure-target">Measurement</label>
+              <select id="measure-target"></select>
+              <button id="measure" class="danger">Measure qubit</button>
+            </div>
+
+            <div class="control-group">
+              <label>Guided demos</label>
+              <button id="bell-demo">H(q0) then CNOT(q0→q1)</button>
+              <button id="ghz-demo" class="secondary">GHZ chain across all qubits</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Basis probabilities</h2>
+          <div id="probabilities" class="probability-list"></div>
+        </section>
+
+        <section>
+          <h2>Qubit readout</h2>
+          <div id="qubit-cards" class="qubit-cards"></div>
+        </section>
+
+        <section>
+          <h2>Event log</h2>
+          <ol id="event-log" class="log"></ol>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
