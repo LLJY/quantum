@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BB84 Key Exchange</title>
+    <link rel="stylesheet" href="../css/site.css" />
+    <script type="module" src="../js/bb84-game.js"></script>
+  </head>
+  <body>
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Lecture 3b: standard and diagonal bases</p>
+        <h1>BB84 Key Exchange</h1>
+        <p class="lede">
+          Alice encodes random bits as |0⟩, |1⟩, |+⟩, or |−⟩. Bob measures in
+          random bases. Matching bases become a shared key; an intercept-resend
+          eavesdropper introduces detectable disagreement.
+        </p>
+      </div>
+      <a class="back-link" href="../index.html">← All games</a>
+    </header>
+
+    <main class="game-shell wide">
+      <section class="panel stack">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="bb84-length">Qubits sent</label>
+            <select id="bb84-length">
+              <option value="12">12</option>
+              <option value="16" selected>16</option>
+              <option value="20">20</option>
+              <option value="24">24</option>
+            </select>
+            <label class="inline-controls">
+              <input id="eve-toggle" type="checkbox" />
+              include intercept-resend Eve
+            </label>
+          </div>
+          <div class="control-group">
+            <label>Run protocol</label>
+            <button id="run-bb84">Generate new exchange</button>
+          </div>
+        </div>
+
+        <div id="bb84-summary" class="bb84-summary"></div>
+
+        <div class="table-wrap">
+          <table aria-label="BB84 protocol table">
+            <thead>
+              <tr>
+                <th>Index</th>
+                <th>Alice bit</th>
+                <th>Alice basis</th>
+                <th>Qubit</th>
+                <th>Eve basis/result</th>
+                <th>Bob basis</th>
+                <th>Bob bit</th>
+                <th>Sift?</th>
+              </tr>
+            </thead>
+            <tbody id="bb84-table"></tbody>
+          </table>
+        </div>
+
+        <p class="callout">
+          Diagonal-basis measurement is equivalent to applying H, then doing a
+          standard measurement. Wrong-basis measurements are random with
+          probability 1/2, matching the lecture notes.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

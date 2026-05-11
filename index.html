@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantum Visualizations</title>
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="eyebrow">Lecture-note aligned quantum computing games</p>
+      <h1>Quantum Visualizations</h1>
+      <p class="lede">
+        Interactive HTML games for the course topics: qubits, gates,
+        measurement, entanglement, Grover search, and BB84 key distribution.
+      </p>
+    </header>
+
+    <main class="cards" aria-label="Visualization menu">
+      <a class="card featured" href="games/bloch-entanglement.html">
+        <span class="card-kicker">Main game</span>
+        <h2>Bloch Gate Playground</h2>
+        <p>
+          Control up to four qubits. Apply X, Z, H, CNOT, then measure.
+          Pure qubits get Bloch arrows; entangled qubits become reduced,
+          connected shared states.
+        </p>
+      </a>
+
+      <a class="card" href="games/grover.html">
+        <span class="card-kicker">Lecture 3a</span>
+        <h2>Grover Amplitude Lab</h2>
+        <p>
+          Watch the oracle phase flip and diffusion operator amplify one
+          marked basis state. Negative amplitudes matter.
+        </p>
+      </a>
+
+      <a class="card" href="games/bb84.html">
+        <span class="card-kicker">Lecture 3b</span>
+        <h2>BB84 Key Exchange</h2>
+        <p>
+          Send standard and diagonal-basis qubits, sift matching bases, and
+          see why wrong-basis measurement introduces detectable errors.
+        </p>
+      </a>
+    </main>
+
+    <section class="note-panel">
+      <h2>How to run</h2>
+      <p>
+        These pages use ES modules. Serve the <code>viz/</code> directory over
+        local HTTP, for example: <code>python3 -m http.server 8000</code>, then
+        open <code>http://localhost:8000/</code>.
+      </p>
+    </section>
+  </body>
+</html>

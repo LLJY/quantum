@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grover Amplitude Lab</title>
+    <link rel="stylesheet" href="../css/site.css" />
+    <script type="module" src="../js/grover-game.js"></script>
+  </head>
+  <body>
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Lecture 3a: oracle phase flip and diffusion</p>
+        <h1>Grover Amplitude Lab</h1>
+        <p class="lede">
+          Start in the uniform state |s⟩, flip the phase of one marked item,
+          then reflect amplitudes about their average. The bars show amplitudes;
+          probabilities are their squared moduli.
+        </p>
+      </div>
+      <a class="back-link" href="../index.html">← All games</a>
+    </header>
+
+    <main class="game-shell wide">
+      <section class="canvas-panel">
+        <div class="canvas-toolbar">
+          <div class="inline-controls">
+            <label for="grover-qubits">Qubits</label>
+            <select id="grover-qubits">
+              <option value="2" selected>2 qubits (N=4)</option>
+              <option value="3">3 qubits (N=8)</option>
+              <option value="4">4 qubits (N=16)</option>
+            </select>
+            <label for="marked-state">Marked |w⟩</label>
+            <select id="marked-state"></select>
+          </div>
+          <span id="grover-status" class="status-pill">Uniform superposition</span>
+        </div>
+        <canvas id="grover-canvas"></canvas>
+      </section>
+
+      <section class="panel stack">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label>Step controls</label>
+            <button id="oracle-step">Apply oracle U</button>
+            <button id="diffusion-step">Apply diffusion G</button>
+            <button id="iteration-step">Full Grover iteration</button>
+          </div>
+          <div class="control-group">
+            <label>Experiment</label>
+            <button id="measure-grover" class="danger">Measure all qubits</button>
+            <button id="reset-grover" class="secondary">Reset |s⟩</button>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <header>
+            <strong>Current state</strong>
+            <span id="iteration-count" class="badge">0 iterations</span>
+          </header>
+          <p id="grover-explanation"></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
