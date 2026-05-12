@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantum Teleportation</title>
+    <link rel="stylesheet" href="../css/site.css?v=protocol-wide-4" />
+    <style>
+      @media (min-width: 981px) {
+        body.protocol-wide {
+          display: flex !important;
+          height: 100dvh !important;
+          flex-direction: column !important;
+          overflow: hidden !important;
+        }
+
+        body.protocol-wide > .game-header,
+        body.protocol-wide > .game-shell {
+          width: calc(100vw - 16px) !important;
+          max-width: none !important;
+          margin-inline: auto !important;
+        }
+
+        body.protocol-wide > .game-header {
+          flex: 0 0 auto !important;
+          padding: 8px 0 !important;
+        }
+
+        body.protocol-wide > .protocol-shell {
+          display: grid !important;
+          flex: 1 1 auto !important;
+          grid-template-columns: minmax(0, 1fr) minmax(900px, 48vw) !important;
+          gap: 12px !important;
+          min-height: 0 !important;
+          overflow: hidden !important;
+          padding-bottom: 8px !important;
+        }
+
+        body.protocol-wide .protocol-canvas-panel {
+          display: flex !important;
+          height: 100% !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          flex-direction: column !important;
+        }
+
+        body.protocol-wide .protocol-canvas {
+          flex: 1 1 0 !important;
+          width: 100% !important;
+          height: auto !important;
+          min-height: 0 !important;
+        }
+
+        body.protocol-wide aside.panel {
+          width: auto !important;
+          max-width: none !important;
+          min-width: 0 !important;
+          overflow-x: hidden !important;
+          overflow-y: auto !important;
+          contain: inline-size !important;
+        }
+
+        body.protocol-wide aside.panel > *,
+        body.protocol-wide .control-group,
+        body.protocol-wide .classical-bits,
+        body.protocol-wide .summary-card,
+        body.protocol-wide .table-wrap,
+        body.protocol-wide .probability-list,
+        body.protocol-wide .qubit-cards {
+          max-width: 100% !important;
+          min-width: 0 !important;
+        }
+
+        body.protocol-wide .table-wrap {
+          overflow-x: hidden !important;
+        }
+
+        body.protocol-wide .compact-table table {
+          width: 100% !important;
+          min-width: 0 !important;
+          table-layout: fixed !important;
+        }
+
+        body.protocol-wide .compact-table th,
+        body.protocol-wide .compact-table td {
+          overflow-wrap: anywhere !important;
+          text-align: left !important;
+          white-space: normal !important;
+        }
+      }
+    </style>
+    <script>
+      window.MathJax = {
+        startup: { typeset: false },
+        tex: { inlineMath: [["\\(", "\\)"]] }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.2/tex-mml-chtml.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/teleportation-game.js?v=protocol-wide-4"></script>
+  </head>
+  <body class="protocol-game fullscreen-game protocol-wide">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Lecture 2: teleportation uses entanglement plus two classical bits</p>
+        <h1>Quantum Teleportation</h1>
+        <p class="lede">
+          Transfer Alice's input state from <code>z</code> to Bob's qubit <code>y</code>.
+          The original is measured; Bob needs Alice's two classical bits before correction.
+        </p>
+      </div>
+      <a class="back-link" href="../index.html">← All games</a>
+      <section class="top-state-panel" aria-label="Current state vector">
+        <span class="state-label">State vector |zxy⟩</span>
+        <div id="teleport-state-formula" class="state-formula math-state" aria-live="polite">|000⟩</div>
+      </section>
+    </header>
+
+    <main class="game-shell protocol-shell">
+      <section class="canvas-panel protocol-canvas-panel" aria-label="Teleportation Bloch visualization">
+        <div class="canvas-toolbar">
+          <span id="teleport-status" class="status-pill">Input prepared</span>
+          <span class="status-pill">q0=z · q1=x · q2=y</span>
+        </div>
+        <canvas id="teleport-canvas" class="quantum-canvas protocol-canvas"></canvas>
+        <p id="teleport-note" class="callout">
+          Start with Alice's input qubit <strong>z</strong>. Then create an entangled pair
+          between Alice's <strong>x</strong> and Bob's <strong>y</strong>.
+        </p>
+      </section>
+
+      <aside class="panel stack" aria-label="Teleportation controls and readout">
+        <section>
+          <h2>Protocol controls</h2>
+          <div class="controls-grid protocol-step-grid">
+            <div class="control-group full">
+              <label for="teleport-input">Alice's input z</label>
+              <div class="inline-controls">
+                <select id="teleport-input">
+                  <option value="0">|0⟩</option>
+                  <option value="1">|1⟩</option>
+                  <option value="plus" selected>|+⟩</option>
+                  <option value="minus">|−⟩</option>
+                </select>
+                <button id="teleport-reset" class="secondary">Reset protocol</button>
+              </div>
+            </div>
+            <button id="teleport-bell">1. Create Bell pair x,y</button>
+            <button id="teleport-cnot">2. Alice CNOT(z→x)</button>
+            <button id="teleport-h">3. Alice H(z)</button>
+            <button id="teleport-measure" class="danger">4. Measure z,x</button>
+            <button id="teleport-send">5. Send classical bits</button>
+            <button id="teleport-correct">6. Bob corrects y</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Classical bits</h2>
+          <div id="teleport-classical" class="classical-bits">Not measured yet</div>
+        </section>
+
+        <section>
+          <h2>Bob correction table</h2>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr><th>bits (z,x)</th><th>Apply to y</th><th>Meaning</th></tr>
+              </thead>
+              <tbody id="teleport-corrections"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>Basis probabilities</h2>
+          <div id="teleport-probabilities" class="probability-list"></div>
+        </section>
+
+        <section>
+          <h2>Qubit readout</h2>
+          <div id="teleport-qubits" class="qubit-cards"></div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Superdense Coding</title>
+    <link rel="stylesheet" href="../css/site.css?v=protocol-wide-4" />
+    <style>
+      @media (min-width: 981px) {
+        body.protocol-wide {
+          display: flex !important;
+          height: 100dvh !important;
+          flex-direction: column !important;
+          overflow: hidden !important;
+        }
+
+        body.protocol-wide > .game-header,
+        body.protocol-wide > .game-shell {
+          width: calc(100vw - 16px) !important;
+          max-width: none !important;
+          margin-inline: auto !important;
+        }
+
+        body.protocol-wide > .game-header {
+          flex: 0 0 auto !important;
+          padding: 8px 0 !important;
+        }
+
+        body.protocol-wide > .protocol-shell {
+          display: grid !important;
+          flex: 1 1 auto !important;
+          grid-template-columns: minmax(0, 1fr) minmax(900px, 48vw) !important;
+          gap: 12px !important;
+          min-height: 0 !important;
+          overflow: hidden !important;
+          padding-bottom: 8px !important;
+        }
+
+        body.protocol-wide .protocol-canvas-panel {
+          display: flex !important;
+          height: 100% !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          flex-direction: column !important;
+        }
+
+        body.protocol-wide .protocol-canvas {
+          flex: 1 1 0 !important;
+          width: 100% !important;
+          height: auto !important;
+          min-height: 0 !important;
+        }
+
+        body.protocol-wide aside.panel {
+          width: auto !important;
+          max-width: none !important;
+          min-width: 0 !important;
+          overflow-x: hidden !important;
+          overflow-y: auto !important;
+          contain: inline-size !important;
+        }
+
+        body.protocol-wide aside.panel > *,
+        body.protocol-wide .control-group,
+        body.protocol-wide .classical-bits,
+        body.protocol-wide .summary-card,
+        body.protocol-wide .table-wrap,
+        body.protocol-wide .probability-list,
+        body.protocol-wide .qubit-cards {
+          max-width: 100% !important;
+          min-width: 0 !important;
+        }
+
+        body.protocol-wide .table-wrap {
+          overflow-x: hidden !important;
+        }
+
+        body.protocol-wide .compact-table table {
+          width: 100% !important;
+          min-width: 0 !important;
+          table-layout: fixed !important;
+        }
+
+        body.protocol-wide .compact-table th,
+        body.protocol-wide .compact-table td {
+          overflow-wrap: anywhere !important;
+          text-align: left !important;
+          white-space: normal !important;
+        }
+      }
+    </style>
+    <script>
+      window.MathJax = {
+        startup: { typeset: false },
+        tex: { inlineMath: [["\\(", "\\)"]] }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.2/tex-mml-chtml.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/superdense-game.js?v=protocol-wide-4"></script>
+  </head>
+  <body class="protocol-game fullscreen-game protocol-wide">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Lecture 2: two classical bits via one sent qubit plus entanglement</p>
+        <h1>Superdense Coding</h1>
+        <p class="lede">
+          Alice and Bob start with a Bell pair. Alice encodes two classical bits on
+          her qubit <code>x</code>, sends that one qubit to Bob, and Bob decodes by CNOT then H.
+        </p>
+      </div>
+      <a class="back-link" href="../index.html">← All games</a>
+      <section class="top-state-panel" aria-label="Current state vector">
+        <span class="state-label">State vector |xy⟩</span>
+        <div id="superdense-state-formula" class="state-formula math-state" aria-live="polite">|00⟩</div>
+      </section>
+    </header>
+
+    <main class="game-shell protocol-shell">
+      <section class="canvas-panel protocol-canvas-panel" aria-label="Superdense coding Bloch visualization">
+        <div class="canvas-toolbar">
+          <span id="superdense-status" class="status-pill">Ready</span>
+          <span class="status-pill">q0=x · q1=y</span>
+        </div>
+        <canvas id="superdense-canvas" class="quantum-canvas protocol-canvas"></canvas>
+        <p id="superdense-note" class="callout">
+          First create the shared Bell pair. After Alice encodes, the floating badge
+          identifies which Bell state carries the two-bit message.
+        </p>
+      </section>
+
+      <aside class="panel stack" aria-label="Superdense controls and readout">
+        <section>
+          <h2>Protocol controls</h2>
+          <div class="controls-grid protocol-step-grid">
+            <div class="control-group full">
+              <label for="superdense-message">Alice's message</label>
+              <div class="inline-controls">
+                <select id="superdense-message">
+                  <option value="00">00</option>
+                  <option value="01">01</option>
+                  <option value="10">10</option>
+                  <option value="11" selected>11</option>
+                </select>
+                <button id="superdense-reset" class="secondary">Reset protocol</button>
+              </div>
+            </div>
+            <button id="superdense-bell">1. Create Bell pair</button>
+            <button id="superdense-encode">2. Alice encodes x</button>
+            <button id="superdense-send">3. Send x to Bob</button>
+            <button id="superdense-cnot">4. Bob CNOT(x→y)</button>
+            <button id="superdense-h">5. Bob H(x)</button>
+            <button id="superdense-measure" class="danger">6. Measure x,y</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Encoding table</h2>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr><th>message</th><th>Alice applies to x</th><th>encoded Bell state</th></tr>
+              </thead>
+              <tbody id="superdense-encoding"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>Eve's one-qubit view</h2>
+          <div id="superdense-eve" class="summary-card"></div>
+        </section>
+
+        <section>
+          <h2>Basis probabilities</h2>
+          <div id="superdense-probabilities" class="probability-list"></div>
+        </section>
+
+        <section>
+          <h2>Decoded result</h2>
+          <div id="superdense-result" class="classical-bits">Not measured yet</div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
